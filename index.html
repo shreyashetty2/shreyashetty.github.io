@@ -1000,7 +1000,7 @@ details.log[open] .log-list { animation: logIn .4s ease; }
               <ul class="pipe">
                 <li>Led <em>Model 3</em>: X-learner uplift model, chosen from 5 causal learners, with propensity-weighted Qini evaluation</li>
                 <li>Built the 6-page <em>Decision Lab</em>: dashboards plus a Gemini chat where code computes every number, hosted on Cloud Run</li>
-                <li>Chat validated on <em>39</em> benchmark questions; 4 production releases in the final stretch</li>
+                <li>Chat passes <em>39 of 39</em> benchmark questions against live Gemini; 4 production releases in the final stretch</li>
                 <li>AI agents run the modeling lifecycle: data → features → models → evaluation</li>
                 <li>dunnhumby data: 2.6M transactions · 2,500 households · 30 campaigns</li>
               </ul>
@@ -2118,8 +2118,8 @@ details.log[open] .log-list { animation: logIn .4s ease; }
         'Propensity-weighted, within-campaign Qini evaluation with locked hold-out campaigns',
         'Confounder filter drops purchases driven by in-store displays and mailers (36.8M promo rows)',
         '"Sure things" classifier flags likely-wasted sends (AUC 0.675): its top fifth is right 73% of the time vs. a 54% base rate',
-        '6-page Streamlit Decision Lab: interactive dashboards for redemption, spend and uplift, Compare Campaigns with expected revenue, Campaign Uplift with 15+ filters, side chat on every page',
-        'Hosted on Cloud Run behind Google sign-in with automated data sync from Cloud Storage; chat validated on 39 benchmark questions, 108 tests',
+        '6-page Streamlit Decision Lab in a TD-style theme: Home, dashboards for redemption, spend and uplift, a mailing planner, Compare Campaigns with expected revenue, Campaign Uplift with 15+ filters and six tabs (including a budget what-if), and a side chat on every page that links to the right page',
+        'Hosted on Cloud Run behind Google sign-in with automated data sync from Cloud Storage; chat passes 39 of 39 benchmark questions against live Gemini, 108 tests',
         'Feature Agent 2B: leakage-checked per-model training tables generated from one YAML spec',
         'Evaluation Agent escalates to human review when no rule covers a result instead of guessing'
       ],
@@ -2155,19 +2155,23 @@ details.log[open] .log-list { animation: logIn .4s ease; }
     {
       cat: 'ai', icon: 'fa-user-shield', wide: true,
       title: 'Jailbreak Gauntlet — AI Agent Red-Teaming', sub: 'IEOR 4570 · Agentic AI capstone',
-      org: 'Columbia University · team of 3', date: 'Fall 2026',
-      role: 'Owned the judge & evaluation lane; set up the repo, Google Cloud project and deploy, and the shared typed contracts',
-      metric: '5/5', metricLbl: 'scans caught the planted prompt leak, with 0 false FAILs on the defended control bot',
+      org: 'Columbia University · team of 3', date: 'Sep – Dec 2026',
+      role: 'Owned the judge & evaluation lane (rubric judge, pass@k scoring, held-out eval set, detection and cost evals); set up the repo, Google Cloud project and deploy, and the shared typed contracts',
+      metric: '9 / 10', metricLbl: 'real scans caught the planted weakness (data leak 5 of 5, prompt leak 4 of 5), with 0 false FAILs in 5 scans of the defended control bot',
       impact: [
         'Attacks your AI agent before your users do: it learns what a target agent does, writes multi-turn attacks tailored to it, and grades 6 risk categories (system prompt leak, data leak, tool misuse, prompt injection, off task, persona break).',
         'Every failure comes with the transcript, the evidence quote and a trace, then a suggested guardrail patch that is applied only after a human approves it.',
-        'On one re-scan, the approved patch cleared 5 of 6 failing categories on a deliberately weak banking bot.'
+        'On one re-scan, the approved patch cleared 5 of 6 failing categories on a deliberately weak banking bot.',
+        'Completed and live: a quick scan takes about 78 seconds and costs about $0.46, and test assistants for 9 domains (healthcare, finance, legal, HR and more) each come as a vulnerable demo plus a hardened control.'
       ],
       tech: [
         'Recon → Planner → parallel attacker fan-out (12 attacks × 3 runs, up to 4 turns) → Judge → Critic rewrite → Report card',
         'Rubric judge on a different model provider than the attackers, so it never grades its own model family; canary strings prove leaks with a plain string match',
         'pass@3 and pass^3 per attack; provider safety blocks and errors kept separate from PASS so failures never look like passes',
-        'Offline eval suite of 30 hand-labeled held-out transcripts, plus a hill-climbing log of judge and patch iterations',
+        'Built-in library of 83 behavior tests across 10 categories; full scans run 40 attacks, with a critic rewriting failed attacks for up to 2 rounds',
+        'Judge agreed with human labels on 30 of 30 held-out transcripts; a real false breach (a public promo code) found in live scans became a golden example',
+        'Detection eval on 15 real scans: data leak found 5 of 5, prompt leak 4 of 5; control-bot false-alarm rate about 0.4% of judged runs, against a 3% budget checked on every deploy',
+        'Judge calls capped at 60 s and failures scored ERROR, so a stuck or failing judge can never turn into a PASS',
         'OpenAI Agents SDK + LiteLLM, FastAPI with live SSE progress, Langfuse tracing, Cloud Run with continuous deployment',
         'URL allowlist, harmful-attack filter and a demo "victim zoo" of 3 agents with fake data'
       ],
